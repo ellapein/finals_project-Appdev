@@ -17,7 +17,7 @@
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
         <a class="side-brand" href="{{ url('/') }}">
             <img src="{{ asset('img/sorsu-logo.png') }}" alt="" onerror="this.style.display='none'">
-            <span>PEERAPIREVAL PORTAL</span>
+            <span>PEER EVALUATION</span>
         </a>
         <nav class="side-nav">
             @if($me->isAdviser())
