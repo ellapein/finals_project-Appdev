@@ -1,4 +1,4 @@
-# 🚀 Deploy PeerCheck (required: “a deployed application accessible to the instructor”)
+# 🚀 Deploy PeerApirEval (required: “a deployed application accessible to the instructor”)
 
 The guideline asks for a **working URL**. This project ships a `Dockerfile` and a `render.yaml`, so the free combination below works with a Laravel app:
 

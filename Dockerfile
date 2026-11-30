@@ -1,9 +1,9 @@
 # ---- stage 1: PHP dependencies ----
 FROM composer:2 AS vendor
 WORKDIR /app
-COPY composer.json composer.lock* ./
+COPY backend/composer.json backend/composer.lock* ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction
-COPY . .
+COPY backend/ .
 RUN composer dump-autoload --optimize --no-dev --no-interaction
 
 # ---- stage 2: web server ----
