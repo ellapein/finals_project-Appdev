@@ -1,0 +1,33 @@
+# Render Blueprint – deploys PeerCheck as a Docker web service.
+# Database: use a free external database (Neon Postgres is recommended – see DEPLOY.md) and paste its URL in DB_URL.
+services:
+  - type: web
+    name: peercheck
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: PeerCheck
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        sync: false          # paste the output of: php artisan key:generate --show
+      - key: APP_URL
+        sync: false          # e.g. https://peercheck.onrender.com
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false          # Neon connection string (postgresql://user:pass@host/db?sslmode=require)
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: file
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: SEED_DEMO
+        value: "true"
+      - key: PEERCHECK_AI_DRIVER
+        value: local         # or gemini / anthropic (then also set the matching *_API_KEY)
